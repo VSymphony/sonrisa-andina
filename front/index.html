@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sonrisa Andina | Historia clinica compartida</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">SA</span>
+    <div>
+      <h1>Sonrisa Andina</h1>
+      <p>Historia clinica compartida entre sedes</p>
+    </div>
+  </div>
+  <div class="sede-picker">
+    <label for="sede">Sede activa</label>
+    <select id="sede" aria-label="Sede activa"></select>
+  </div>
+</header>
+
+<main>
+  <nav class="tabs" role="tablist">
+    <button class="tab active" data-panel="registro" role="tab">Registrar atencion</button>
+    <button class="tab" data-panel="historia" role="tab">Consultar historia</button>
+  </nav>
+
+  <section id="panel-registro" class="panel active">
+    <h2>Nueva atencion</h2>
+    <p class="hint">La atencion se registra en la sede activa del encabezado.</p>
+    <form id="form-atencion" autocomplete="off">
+      <div class="grid">
+        <label>DNI
+          <input name="dni" inputmode="numeric" maxlength="8" pattern="\d{8}" required placeholder="12345678" />
+        </label>
+        <label>Nombres
+          <input name="nombres" required placeholder="Ana Maria" />
+        </label>
+        <label>Apellidos
+          <input name="apellidos" required placeholder="Quispe Rojas" />
+        </label>
+        <label>Telefono
+          <input name="telefono" placeholder="987654321" />
+        </label>
+        <label class="wide">Email
+          <input name="email" type="email" placeholder="paciente@correo.pe" />
+        </label>
+        <label class="wide">Motivo de consulta
+          <input name="motivo" required placeholder="Dolor en molar inferior" />
+        </label>
+        <label class="wide">Diagnostico
+          <input name="diagnostico" required placeholder="Caries oclusal" />
+        </label>
+        <label class="wide">Tratamiento
+          <input name="tratamiento" placeholder="Restauracion con resina" />
+        </label>
+      </div>
+      <div class="actions">
+        <button type="submit" class="primary">Registrar atencion</button>
+        <span id="registro-estado" class="estado" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <section id="panel-historia" class="panel">
+    <h2>Historia clinica del paciente</h2>
+    <form id="form-busqueda" class="search" autocomplete="off">
+      <input name="dni" inputmode="numeric" maxlength="8" placeholder="DNI del paciente" aria-label="DNI del paciente" />
+      <button type="submit" class="primary">Buscar</button>
+    </form>
+    <p class="hint">Consulta disponible desde cualquier sede: el historial incluye todas las atenciones.</p>
+    <div id="historia-resultado"></div>
+  </section>
+</main>
+
+<footer>
+  <span>Demo academica | datos de prueba</span>
+  <span id="api-info"></span>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
