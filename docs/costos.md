@@ -13,12 +13,13 @@ se indica. Son costos de paridad, no una promesa de ahorro.
 | Secrets Manager | 1 secreto (password de RDS) | USD 0.40 / secreto | USD 0.40 |
 | Lambda | 256 MB, 3 funciones | USD 0.20 / millon de requests + free tier 400.000 GB-s | ~USD 0.00 |
 | API Gateway HTTP | 3 rutas | USD 1.00 / millon de requests | ~USD 0.00 |
-| S3 | menos de 1 GB | USD 0.023 / GB-mes | USD 0.02 |
+| S3 | menos de 1 GB | free tier 5 GB / 12 meses | USD 0.00 |
 | CloudFront | menos de 1 GB de salida | free tier 1 TB/mes | USD 0.00 |
-| **Total** | | | **~USD 14.40 / mes** |
+| **Total** | | | **USD 14.38 / mes** |
 
 Para una demo o una semana de pruebas el consumo variable es despreciable: el
-costo esta concentrado en la instancia RDS, que se factura por hora encendida.
+costo esta concentrado en RDS —instancia encendida mas almacenamiento—, que
+representa el 97 % del total.
 
 ## Comparacion con el escenario del parcial
 
